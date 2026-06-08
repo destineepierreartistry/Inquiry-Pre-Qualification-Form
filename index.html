@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Become Her Anyway — Book A Discovery Call</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+  <style>
+    /*
+    ╔══════════════════════════════════════════════════════╗
+    ║  SETUP — edit the CONFIG block in the <script> tag  ║
+    ║  1. FORMSPREE_ID  → your Formspree form ID          ║
+    ║     Sign up free at formspree.io → New Form         ║
+    ║     Copy the ID from the endpoint (the part after   ║
+    ║     formspree.io/f/...)                             ║
+    ║  2. CALENDLY_URL  → your full Calendly booking link ║
+    ║     e.g. https://calendly.com/yourname/30min        ║
+    ║  3. STAN_STORE    → your Stan Store URL             ║
+    ║     e.g. https://stan.store/yourhandle              ║
+    ╚══════════════════════════════════════════════════════╝
+    */
+
+    :root {
+      --bg:      #2A2C1E;
+      --bg2:     #33361F;
+      --card:    #F3ECDD;
+      --ink:     #2C2014;
+      --ink-s:   #6B5A45;
+      --olive:   #5E5C34;
+      --olive-d: #4A4827;
+      --tan:     #CBB08A;
+      --gold:    #B89A5A;
+      --line:    rgba(74,53,38,.16);
+      --err:     #9A4A2E;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      color: var(--ink);
+      background: radial-gradient(130% 90% at 50% -15%, var(--bg2) 0%, var(--bg) 100%);
+      min-height: 100vh;
+      padding: 0 16px 72px;
+      line-height: 1.55;
+    }
+
+    /* -- Header -- */
+    .site-header { text-align: center; padding: 32px 0 0; }
+    .brand {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-size: 12px;
+      letter-spacing: .42em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* -- Hero -- */
+    .hero {
+      max-width: 500px;
+      margin: 28px auto 0;
+      text-align: center;
+      padding: 0 8px;
+    }
+    .rule {
+      width: 36px; height: 1px;
+      background: var(--gold);
+      margin: 0 auto 24px;
+      opacity: .55;
+    }
+    .hero h1 {
+      font-family: 'Fraunces', serif;
+      font-weight: 500;
+      font-size: clamp(26px, 7vw, 40px);
+      line-height: 1.15;
+      letter-spacing: -.01em;
+      color: var(--card);
+      margin-bottom: 14px;
+    }
+    .hero h1 em { font-style: italic; color: var(--gold); }
+    .hero p {
+      font-size: 13.5px;
+      color: rgba(243,236,221,.62);
+      font-weight: 300;
+      line-height: 1.75;
+      margin-bottom: 6px;
+    }
+
+    /* -- Card -- */
+    .shell { max-width: 560px; margin: 32px auto 0; }
+
+    .card {
+      background: var(--card);
+      border-radius: 20px;
+      box-shadow: 0 32px 80px -36px rgba(0,0,0,.75);
+      overflow: hidden;
+      position: relative;
+    }
+    .card::before {
+      content: "";
+      position: absolute; inset: 0;
+      pointer-events: none; opacity: .45;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+    }
+
+    /* -- Progress -- */
+    .top { padding: 24px 26px 0; position: relative; z-index: 1; }
+    .eyebrow {
+      font-size: 10px; letter-spacing: .42em;
+      text-transform: uppercase; color: var(--ink-s); font-weight: 500;
+    }
+    .track {
+      height: 3px; background: rgba(74,53,38,.13);
+      border-radius: 3px; margin-top: 12px; overflow: hidden;
+    }
+    .fill {
+      height: 100%; width: 20%;
+      background: var(--olive); border-radius: 3px;
+      transition: width .5s cubic-bezier(.4,0,.2,1);
+    }
+    .step-count {
+      font-size: 11px; letter-spacing: .16em;
+      text-transform: uppercase; color: var(--ink-s); margin-top: 8px;
+    }
+
+    /* -- Body / Steps -- */
+    .body { padding: 22px 26px 28px; position: relative; z-index: 1; }
+
+    .step { display: none; animation: fadeUp .4s ease; }
+    .step.active { display: block; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      font-family: 'Fraunces', serif;
+      font-weight: 500;
+      font-size: clamp(21px, 5.5vw, 27px);
+      line-height: 1.18;
+      letter-spacing: -.01em;
+      margin-bottom: 5px;
+    }
+    .sub {
+      font-size: 13px; color: var(--ink-s);
+      font-weight: 300; margin-bottom: 22px; line-height: 1.6;
+    }
+    .sub em { font-style: italic; }
+
+    /* -- Fields -- */
+    .field { margin-bottom: 16px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 400px) { .row-2 { grid-template-columns: 1fr; } }
+
+    label.q { display: block; font-size: 13.5px; font-weight: 500; margin-bottom: 7px; }
+    label.q .hint { display: block; font-size: 11.5px; color: var(--ink-s); font-weight: 300; margin-top: 2px; }
+    .req { color: var(--err); }
+
+    input[type=text], input[type=email], input[type=tel], textarea {
+      width: 100%;
+      font-family: 'Jost', sans-serif; font-size: 15px; color: var(--ink);
+      background: #FBF6EC; border: 1px solid var(--line); border-radius: 10px;
+      padding: 13px 14px; outline: none;
+      transition: border-color .2s, box-shadow .2s;
+      -webkit-appearance: none; appearance: none;
+    }
+    textarea { min-height: 108px; resize: vertical; line-height: 1.55; }
+    input:focus, textarea:focus {
+      border-color: var(--olive);
+      box-shadow: 0 0 0 3px rgba(94,92,52,.13);
+    }
+    .bad { border-color: var(--err) !important; box-shadow: 0 0 0 3px rgba(154,74,46,.12) !important; }
+
+    /* -- Option cards -- */
+    .opts label {
+      display: flex; align-items: flex-start; gap: 11px;
+      border: 1px solid var(--line); border-radius: 11px;
+      padding: 12px 15px; margin-bottom: 8px;
+      cursor: pointer; background: #FBF6EC;
+      font-size: 13.5px; line-height: 1.45;
+      transition: border-color .18s, background .18s, color .18s;
+      position: relative;
+      user-select: none;
+    }
+    .opts label:hover { border-color: var(--tan); }
+    .opts input[type=radio] { position: absolute; opacity: 0; pointer-events: none; }
+    .dot {
+      width: 16px; height: 16px; flex-shrink: 0; margin-top: 2px;
+      border: 1.5px solid var(--tan); border-radius: 50%;
+      transition: all .18s;
+    }
+    .opts label.sel { background: var(--olive); border-color: var(--olive); color: var(--card); }
+    .opts label.sel .dot { background: var(--gold); border-color: var(--gold); box-shadow: inset 0 0 0 3px var(--olive); }
+    .opts.bad label { border-color: var(--err); }
+
+    /* -- Acknowledgment checkbox -- */
+    .ack-wrap {
+      display: flex; align-items: flex-start; gap: 13px;
+      border: 1px solid var(--line); border-radius: 11px;
+      padding: 14px 16px; cursor: pointer; background: #FBF6EC;
+      transition: border-color .18s;
+      user-select: none;
+    }
+    .ack-wrap.bad { border-color: var(--err); }
+    .cb-box {
+      width: 19px; height: 19px; flex-shrink: 0; margin-top: 1px;
+      border: 1.5px solid var(--tan); border-radius: 5px;
+      display: flex; align-items: center; justify-content: center;
+      transition: all .18s;
+    }
+    .cb-box svg { display: none; }
+    .ack-wrap.on .cb-box { background: var(--olive); border-color: var(--olive); }
+    .ack-wrap.on .cb-box svg { display: block; }
+    .ack-text { font-size: 13px; line-height: 1.55; color: var(--ink-s); }
+    .ack-text b { color: var(--ink); font-weight: 500; }
+
+    /* -- Commitment scale -- */
+    .scale {
+      display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px;
+    }
+    @media (max-width: 380px) { .scale { grid-template-columns: repeat(5, 1fr); } }
+    .scale button {
+      aspect-ratio: 1;
+      border: 1.5px solid var(--line); border-radius: 8px;
+      background: #FBF6EC;
+      font-family: 'Jost', sans-serif; font-size: 13px; font-weight: 600; color: var(--ink-s);
+      cursor: pointer; transition: all .18s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .scale button:hover { border-color: var(--tan); color: var(--ink); }
+    .scale button.sel { background: var(--olive); border-color: var(--olive); color: var(--card); }
+    .scale.bad button { border-color: var(--err); }
+    .scale-hint {
+      display: flex; justify-content: space-between;
+      font-size: 10.5px; color: var(--ink-s); margin-top: 5px; font-weight: 300;
+    }
+
+    /* -- Navigation -- */
+    .nav { display: flex; align-items: center; gap: 12px; margin-top: 22px; }
+    .btn {
+      font-family: 'Jost', sans-serif; font-size: 14px; font-weight: 600;
+      letter-spacing: .04em; border: none; border-radius: 30px;
+      padding: 14px 28px; cursor: pointer; transition: all .2s;
+    }
+    .btn-next { background: var(--olive); color: var(--card); flex: 1; }
+    .btn-next:hover:not(:disabled) { background: var(--olive-d); }
+    .btn-next:disabled { opacity: .6; cursor: not-allowed; }
+    .btn-back { background: transparent; color: var(--ink-s); padding: 14px 6px; }
+    .btn-back:hover { color: var(--ink); }
+
+    .err-banner { color: var(--err); font-size: 12.5px; margin-top: 8px; display: none; }
+    .err-banner.show { display: block; }
+
+    /* -- Confirmation -- */
+    .done { display: none; text-align: center; padding: 10px 4px 10px; }
+    .done.active { display: block; animation: fadeUp .5s ease; }
+    .done-seal {
+      font-family: 'Fraunces', serif; font-style: italic;
+      font-size: 12px; letter-spacing: .32em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 14px;
+    }
+    .done h2 { font-size: clamp(26px, 7vw, 34px); margin-bottom: 14px; }
+    .done p {
+      font-size: 14px; color: var(--ink-s); line-height: 1.7;
+      max-width: 380px; margin: 0 auto 9px; font-weight: 300;
+    }
+    .done p b { color: var(--ink); font-weight: 500; }
+    .btn-cal {
+      display: inline-block; margin-top: 22px;
+      background: var(--olive); color: var(--card);
+      text-decoration: none; font-weight: 600; font-size: 13.5px;
+      letter-spacing: .06em; text-transform: uppercase;
+      border-radius: 30px; padding: 16px 38px;
+      border: none; font-family: 'Jost', sans-serif; cursor: pointer;
+      transition: background .2s;
+    }
+    .btn-cal:hover { background: var(--olive-d); }
+    .back-store {
+      display: block; margin-top: 14px; font-size: 12px;
+      color: var(--ink-s); text-decoration: none;
+    }
+    .back-store:hover { color: var(--ink); }
+
+    /* -- Footer -- */
+    .foot {
+      text-align: center; margin-top: 20px; font-size: 11px;
+      letter-spacing: .28em; text-transform: uppercase;
+      color: rgba(243,236,221,.35);
+    }
+  </style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="site-header">
+  <p class="brand">Become Her Anyway&trade;</p>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="rule"></div>
+  <h1>Fill Out The Form Below To<br><em>Book A Call With Me</em></h1>
+  <p>This call is designed to see if this is the right next step for you, and if you&rsquo;re the right fit for the room.</p>
+  <p>If you&rsquo;re approved, you&rsquo;ll receive next steps with details on access, structure, and what working together looks like inside the program.</p>
+  <div class="rule" style="margin-top:24px;margin-bottom:0"></div>
+</section>
+
+<!-- Form Card -->
+<div class="shell">
+  <div class="card">
+
+    <div class="top">
+      <span class="eyebrow">Become Her Anyway&trade; &middot; The Application</span>
+      <div class="track"><div class="fill" id="fill"></div></div>
+      <p class="step-count" id="step-count">Step 1 of 5</p>
+    </div>
+
+    <div class="body">
+      <form id="form" novalidate>
+        <input type="hidden" name="_subject" value="New Discovery Call Application &mdash; Become Her Anyway">
+
+        <!-- Step 1: Contact Details -->
+        <div class="step active" id="s1">
+          <h2>Let&rsquo;s Start With You</h2>
+          <p class="sub">Fill in your details below so I know exactly who I&rsquo;m speaking with.</p>
+
+          <div class="row-2">
+            <div class="field">
+              <label class="q" for="fn">First Name <span class="req">*</span></label>
+              <input type="text" id="fn" name="First Name" placeholder="First Name" autocomplete="given-name">
+            </div>
+            <div class="field">
+              <label class="q" for="ln">Last Name <span class="req">*</span></label>
+              <input type="text" id="ln" name="Last Name" placeholder="Last Name" autocomplete="family-name">
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="q" for="em">Email Address <span class="req">*</span></label>
+            <input type="email" id="em" name="email" placeholder="you@email.com" autocomplete="email">
+          </div>
+
+          <div class="field">
+            <label class="q" for="ph">Phone Number <span class="req">*</span></label>
+            <input type="tel" id="ph" name="Phone Number" placeholder="+1 (000) 000-0000" autocomplete="tel">
+          </div>
+
+          <div class="field">
+            <label class="q" for="ig">
+              Instagram Handle or Website
+              <span class="hint">Please double-check the spelling is correct.</span>
+            </label>
+            <input type="text" id="ig" name="Instagram / Website" placeholder="@yourhandle">
+          </div>
+        </div>
+
+        <!-- Step 2: About You -->
+        <div class="step" id="s2">
+          <h2>About You</h2>
+          <p class="sub">Help me understand where you are right now so I can show up fully for our call.</p>
+
+          <div class="field">
+            <label class="q">Which best describes your current role? <span class="req">*</span></label>
+            <div class="opts" id="role-opts">
+              <label><input type="radio" name="Current Role" value="Coach or Mentor"><span class="dot"></span>Coach or Mentor</label>
+              <label><input type="radio" name="Current Role" value="Service Provider / Freelancer"><span class="dot"></span>Service Provider / Freelancer</label>
+              <label><input type="radio" name="Current Role" value="Content Creator / Influencer"><span class="dot"></span>Content Creator / Influencer</label>
+              <label><input type="radio" name="Current Role" value="Beauty or Creative Educator"><span class="dot"></span>Beauty or Creative Educator</label>
+              <label><input type="radio" name="Current Role" value="Aspiring Entrepreneur (just starting out)"><span class="dot"></span>Aspiring Entrepreneur (just starting out)</label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="q">How long have you been in your current business / niche? <span class="req">*</span></label>
+            <div class="opts" id="time-opts">
+              <label><input type="radio" name="Time In Business" value="Less than 6 months"><span class="dot"></span>Less than 6 months</label>
+              <label><input type="radio" name="Time In Business" value="6 months - 1 year"><span class="dot"></span>6 months &ndash; 1 year</label>
+              <label><input type="radio" name="Time In Business" value="1 - 3 years"><span class="dot"></span>1 &ndash; 3 years</label>
+              <label><input type="radio" name="Time In Business" value="3+ years"><span class="dot"></span>3+ years</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3: Your Business -->
+        <div class="step" id="s3">
+          <h2>Your Business</h2>
+          <p class="sub">Be honest &mdash; this helps me understand where you are and where you want to go.</p>
+
+          <div class="field">
+            <label class="q">What is your current average monthly income (from all sources combined)? <span class="req">*</span></label>
+            <div class="opts" id="income-opts">
+              <label><input type="radio" name="Monthly Income" value="Less than $1,000"><span class="dot"></span>Less than $1,000</label>
+              <label><input type="radio" name="Monthly Income" value="$1,000 - $3,000"><span class="dot"></span>$1,000 &ndash; $3,000</label>
+              <label><input type="radio" name="Monthly Income" value="$3,000 - $5,000"><span class="dot"></span>$3,000 &ndash; $5,000</label>
+              <label><input type="radio" name="Monthly Income" value="$5,000 - $10,000"><span class="dot"></span>$5,000 &ndash; $10,000</label>
+              <label><input type="radio" name="Monthly Income" value="$10,000+"><span class="dot"></span>$10,000+</label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="q" for="stuck">
+              In 2&ndash;3 sentences, share where you feel stuck and what you would want to accomplish if we worked together. <span class="req">*</span>
+              <span class="hint">Applications without a clear, intentional response will not be reviewed.</span>
+            </label>
+            <textarea id="stuck" name="Where You Feel Stuck / Goals" placeholder="Type your response here..."></textarea>
+          </div>
+        </div>
+
+        <!-- Step 4: Readiness -->
+        <div class="step" id="s4">
+          <h2>Your Readiness</h2>
+          <p class="sub">I only work with women who are <em>serious</em> and ready to move &mdash; not someday, but right now.</p>
+
+          <div class="field">
+            <label class="q">We are only accepting serious applicants ready to grow and take aligned action immediately. If accepted, are you ready to start right away? <span class="req">*</span></label>
+            <div class="opts" id="ready-opts">
+              <label><input type="radio" name="Ready To Start" value="Yes, I'm ready to invest and take my life and business to the next level"><span class="dot"></span>Yes! I&rsquo;m ready to invest and take my life / business to the next level.</label>
+              <label><input type="radio" name="Ready To Start" value="I want to, but I'm unsure about what steps to take next"><span class="dot"></span>I want to, but I&rsquo;m unsure about what steps to take next.</label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="q">Are you booking this call after seeing me on&hellip; <span class="req">*</span></label>
+            <div class="opts" id="source-opts">
+              <label><input type="radio" name="Referred By" value="Instagram"><span class="dot"></span>Instagram</label>
+              <label><input type="radio" name="Referred By" value="TikTok"><span class="dot"></span>TikTok</label>
+              <label><input type="radio" name="Referred By" value="Referral (friend or past client)"><span class="dot"></span>Referral (friend or past client)</label>
+              <label><input type="radio" name="Referred By" value="Stan Store"><span class="dot"></span>Stan Store</label>
+              <label><input type="radio" name="Referred By" value="Other"><span class="dot"></span>Other</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 5: Commitment -->
+        <div class="step" id="s5">
+          <h2>Almost There</h2>
+          <p class="sub">One final question before you submit your application.</p>
+
+          <div class="field">
+            <label class="q">
+              On a scale of 1&ndash;10, how committed are you to becoming her anyway? <span class="req">*</span>
+              <span class="hint">1 = just curious &nbsp;&middot;&nbsp; 10 = I&rsquo;m all in</span>
+            </label>
+            <div class="scale" id="scale"></div>
+            <div class="scale-hint"><span>Just curious</span><span>All in</span></div>
+            <input type="hidden" name="Commitment Level (1-10)" id="commit-val">
+          </div>
+
+          <div class="field" style="margin-top:4px">
+            <label class="q">Acknowledgment <span class="req">*</span></label>
+            <div class="ack-wrap" id="ack-wrap">
+              <input type="checkbox" name="Acknowledged Investment" value="Yes, acknowledged" id="ack-chk">
+              <span class="cb-box">
+                <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
+                  <path d="M1 4L3.5 6.5L9 1" stroke="#F3ECDD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span class="ack-text">I acknowledge that I may not be a fit for this program and my application may not get approved at this time. I also acknowledge that joining this program may require a <b>financial investment</b>.</span>
+            </div>
+          </div>
+
+          <p class="err-banner" id="err-msg">Please complete all required fields before submitting.</p>
+        </div>
+
+      </form>
+
+      <!-- Confirmation (shown after submit) -->
+      <div class="done" id="done">
+        <div class="done-seal">Application Received</div>
+        <h2>You Did It, Sis.</h2>
+        <p>Your application has been received and will be <b>reviewed within 24&ndash;48 hours.</b> If you&rsquo;re a fit, you&rsquo;ll hear from me with next steps.</p>
+        <p>In the meantime &mdash; go ahead and <b>book your discovery call</b> below. We&rsquo;ll confirm everything after your application is approved.</p>
+        <button class="btn-cal" onclick="bookCall()">Schedule My Call &rarr;</button>
+        <a href="#" class="back-store" id="store-link">&larr; Back to the store</a>
+      </div>
+
+      <!-- Nav buttons -->
+      <div class="nav" id="nav">
+        <button type="button" class="btn btn-back" id="back-btn" onclick="goBack()" style="display:none">&larr; Back</button>
+        <button type="button" class="btn btn-next" id="next-btn" onclick="goNext()">Continue</button>
+      </div>
+
+    </div>
+  </div>
+  <p class="foot">Become Her Anyway&trade; &nbsp;&middot;&nbsp; Pre-Qualification Application</p>
+</div>
+
+<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+<script>
+/* ================================================================
+   CONFIG -- update all three values before publishing
+   ================================================================ */
+var FORMSPREE_ID = 'YOUR_FORM_ID';
+var CALENDLY_URL = 'https://calendly.com/YOUR_USERNAME/YOUR_EVENT';
+var STAN_STORE   = 'https://stan.store/YOUR_USERNAME';
+/* ================================================================ */
+
+document.getElementById('store-link').href = STAN_STORE;
+
+var step  = 1;
+var TOTAL = 5;
+var PROG  = [20, 40, 60, 80, 100];
+
+/* Build commitment scale buttons */
+var scaleEl = document.getElementById('scale');
+for (var i = 1; i <= 10; i++) {
+  (function(n) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = n;
+    b.addEventListener('click', function() { pickScale(n); });
+    scaleEl.appendChild(b);
+  })(i);
+}
+
+function pickScale(n) {
+  var btns = scaleEl.querySelectorAll('button');
+  btns.forEach(function(b) { b.classList.toggle('sel', +b.textContent === n); });
+  document.getElementById('commit-val').value = n;
+  scaleEl.classList.remove('bad');
+}
+
+/* Option card selection */
+document.querySelectorAll('.opts').forEach(function(group) {
+  group.querySelectorAll('label').forEach(function(lbl) {
+    lbl.addEventListener('click', function() {
+      group.querySelectorAll('label').forEach(function(l) { l.classList.remove('sel'); });
+      lbl.classList.add('sel');
+      lbl.querySelector('input').checked = true;
+      group.classList.remove('bad');
+    });
+  });
+});
+
+/* Acknowledgment checkbox */
+var ackWrap = document.getElementById('ack-wrap');
+var ackChk  = document.getElementById('ack-chk');
+ackWrap.addEventListener('click', function() {
+  ackChk.checked = !ackChk.checked;
+  ackWrap.classList.toggle('on', ackChk.checked);
+  ackWrap.classList.remove('bad');
+});
+
+/* Remove bad state on input */
+document.querySelectorAll('input, textarea').forEach(function(el) {
+  el.addEventListener('input', function() { el.classList.remove('bad'); });
+});
+
+/* Update progress bar and button labels */
+function updateNav() {
+  document.getElementById('fill').style.width = PROG[step - 1] + '%';
+  document.getElementById('step-count').textContent = 'Step ' + step + ' of ' + TOTAL;
+  document.getElementById('back-btn').style.display = step > 1 ? '' : 'none';
+  document.getElementById('next-btn').textContent = step < TOTAL ? 'Continue' : 'Submit Application';
+}
+
+/* Validation per step */
+function validateStep(n) {
+  var ok = true;
+  document.getElementById('err-msg').classList.remove('show');
+
+  if (n === 1) {
+    ['fn', 'ln', 'ph'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (!el.value.trim()) { el.classList.add('bad'); ok = false; }
+    });
+    var em = document.getElementById('em');
+    if (!em.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())) {
+      em.classList.add('bad'); ok = false;
+    }
+  }
+
+  if (n === 2) {
+    ['role-opts', 'time-opts'].forEach(function(id) {
+      var g = document.getElementById(id);
+      if (!g.querySelector('input:checked')) { g.classList.add('bad'); ok = false; }
+    });
+  }
+
+  if (n === 3) {
+    var g = document.getElementById('income-opts');
+    if (!g.querySelector('input:checked')) { g.classList.add('bad'); ok = false; }
+    var ta = document.getElementById('stuck');
+    if (!ta.value.trim()) { ta.classList.add('bad'); ok = false; }
+  }
+
+  if (n === 4) {
+    ['ready-opts', 'source-opts'].forEach(function(id) {
+      var g = document.getElementById(id);
+      if (!g.querySelector('input:checked')) { g.classList.add('bad'); ok = false; }
+    });
+  }
+
+  if (n === 5) {
+    if (!document.getElementById('commit-val').value) {
+      scaleEl.classList.add('bad'); ok = false;
+    }
+    if (!ackChk.checked) {
+      ackWrap.classList.add('bad'); ok = false;
+    }
+    if (!ok) document.getElementById('err-msg').classList.add('show');
+  }
+
+  return ok;
+}
+
+/* Step navigation */
+function goNext() {
+  if (!validateStep(step)) return;
+  if (step === TOTAL) { submitForm(); return; }
+  document.getElementById('s' + step).classList.remove('active');
+  step++;
+  document.getElementById('s' + step).classList.add('active');
+  updateNav();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goBack() {
+  document.getElementById('s' + step).classList.remove('active');
+  step--;
+  document.getElementById('s' + step).classList.add('active');
+  updateNav();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* Submit to Formspree */
+function submitForm() {
+  var btn = document.getElementById('next-btn');
+  btn.disabled = true;
+  btn.textContent = 'Submitting…';
+
+  fetch('https://formspree.io/f/' + FORMSPREE_ID, {
+    method: 'POST',
+    body: new FormData(document.getElementById('form')),
+    headers: { Accept: 'application/json' }
+  }).then(function(res) {
+    if (res.ok) {
+      showDone();
+    } else {
+      btn.disabled = false;
+      btn.textContent = 'Submit Application';
+      alert('Something went wrong. Please try again or reach out directly.');
+    }
+  }).catch(function() {
+    btn.disabled = false;
+    btn.textContent = 'Submit Application';
+    alert('Network error. Please check your connection and try again.');
+  });
+}
+
+function showDone() {
+  document.getElementById('form').style.display = 'none';
+  document.getElementById('nav').style.display = 'none';
+  document.getElementById('done').classList.add('active');
+  document.getElementById('fill').style.width = '100%';
+  document.getElementById('step-count').textContent = 'Application Complete';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* Open Calendly popup */
+function bookCall() {
+  if (typeof Calendly !== 'undefined') {
+    Calendly.initPopupWidget({ url: CALENDLY_URL });
+  } else {
+    window.open(CALENDLY_URL, '_blank');
+  }
+}
+
+updateNav();
+</script>
+
+</body>
+</html>
